@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Site 001</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página de links de rszin_001 com tema de Natal. Reúne o canal do YouTube e o Instagram, e mostra o Discord e o servidor de SAMP como em breve. Tem neve caindo e luzes piscando.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* Noite de Natal: varal de luzes no topo, nome, lista de links em coluna única */
+:root{color-scheme:dark;--noite:#0b2a22;--noite2:#06170f;--neve:#f4f8f5;--suave:#a9c4b8;--vermelho:#c8202f;--ouro:#f5c451;--verde:#1f7a4d}
+html{background:var(--noite2)}
+body{min-height:100vh;background:linear-gradient(var(--noite),var(--noite2));color:var(--neve);font-family:Nunito,system-ui,sans-serif;font-size:16px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.luzes{display:flex;justify-content:space-between;padding:0 8px;border-top:2px solid #35564a;position:relative}
+.luzes i{width:10px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 2px var(--c);animation:pisca 2.4s infinite alternate;animation-delay:var(--d)}
+@keyframes pisca{to{opacity:.35;box-shadow:none}}
+main{position:relative;max-width:440px;margin:0 auto;padding-block:40px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(2.6rem,13vw,3.6rem);margin:8px 0 4px;color:var(--ouro);overflow-wrap:anywhere}
+p{margin:0;color:var(--suave)}
+ul{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px;text-align:left}
+.link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--neve);border:2px solid transparent}
+.link b{display:block;font-weight:800;font-size:1.1rem}
+.link small{display:block;opacity:.85}
+a.link{transition:transform .15s,border-color .15s}
+a.link:hover,a.link:focus-visible{transform:translateY(-3px);border-color:var(--ouro);outline:none}
+.yt{background:var(--vermelho)}
+.ig{background:var(--verde)}
+.breve{border:2px dashed #4d7565;background:#0d2a20}
+.selo{white-space:nowrap;font-weight:800;color:var(--ouro);font-size:.85rem}
+footer{font-family:'Mountains of Christmas',cursive;font-size:1.6rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+<canvas id="neve" aria-hidden="true"></canvas>
+<div class="luzes" id="luzes" aria-hidden="true"></div>
+<main>
+  <svg width="96" height="110" viewBox="0 0 96 110" aria-hidden="true">
+    <rect x="41" y="90" width="14" height="18" fill="#7a4a27"/>
+    <path d="M48 16 L72 46 H60 L80 70 H66 L88 94 H8 L30 70 H16 L36 46 H24 Z" fill="#2f9e63"/>
+    <path d="M48 2 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#f5c451"/>
+    <g fill="#c8202f"><circle cx="42" cy="44" r="4"/><circle cx="60" cy="64" r="4"/><circle cx="30" cy="82" r="4"/></g>
+    <g fill="#f4f8f5"><circle cx="54" cy="36" r="3"/><circle cx="36" cy="64" r="3"/><circle cx="68" cy="84" r="3"/></g>
+  </svg>
+  <h1>rszin_001</h1>
+  <p>Minhas redes, tudo em um lugar só.</p>
+  <ul>
+    <li><a class="link yt" href="https://youtube.com/@rszin_rlk001" target="_blank" rel="noopener"><span><b>YouTube</b><small>@rszin_rlk001</small></span><span aria-hidden="true">▶</span></a></li>
+    <li><a class="link ig" href="https://www.instagram.com/rszin_001" target="_blank" rel="noopener"><span><b>Instagram</b><small>@rszin_001</small></span><span aria-hidden="true">➜</span></a></li>
+    <li><div class="link breve"><span><b>Servidor de SAMP</b><small>IP ainda não divulgado</small></span><span class="selo">Em breve</span></div></li>
+    <li><div class="link breve"><span><b>Discord</b><small>Convite ainda não divulgado</small></span><span class="selo">Em breve</span></div></li>
+  </ul>
+  <footer>Feliz Natal!</footer>
+</main>
+<script>
+const l=document.getElementById('luzes'),cores=['#ff4d5a','#f5c451','#4fd18b','#5ab4ff'];
+for(let i=0;i<16;i++){const b=document.createElement('i');b.style.setProperty('--c',cores[i%4]);b.style.setProperty('--d',(i%4)*.4+'s');l.appendChild(b)}
+const c=document.getElementById('neve'),x=c.getContext('2d');
+let W,H;
+function medir(){W=c.width=innerWidth;H=c.height=innerHeight}
+medir();addEventListener('resize',medir);
+const f=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.8,v:Math.random()*.0012+.0005}));
+(function cair(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.7)';for(const n of f){n.y=(n.y+n.v)%1;x.beginPath();x.arc(n.x*W+Math.sin(n.y*12)*8,n.y*H,n.r,0,7);x.fill()}requestAnimationFrame(cair)})();
+</script>
+
+</body>
+</html>
